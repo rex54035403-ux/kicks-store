@@ -37,7 +37,7 @@ if (!isset($sortMap[$sort])) {
 
 // 動態組合 SQL 查詢
 $sql = "
-    SELECT p.product_id, p.name, p.brand, p.price, p.main_image, p.available_sizes, c.name AS category_name
+    SELECT p.product_id, p.category_id, p.name, p.brand, p.price, p.main_image, p.available_sizes, c.name AS category_name
     FROM products p
     JOIN categories c ON p.category_id = c.category_id
     WHERE p.status = 'active'
@@ -90,7 +90,7 @@ $products = $stmt->fetchAll();
             </div>
             <div class="col-6 col-md-2">
                 <label for="category" class="form-label small fw-semibold mb-1">分類</label>
-                <select class="form-select form-select-sm" id="category" name="category">
+                <select class="form-select form-select-sm" id="category" name="category" onchange="this.form.submit()">
                     <option value="">全部分類</option>
                     <?php foreach ($categories as $cat): ?>
                         <option value="<?= (int)$cat['category_id'] ?>"
@@ -102,7 +102,7 @@ $products = $stmt->fetchAll();
             </div>
             <div class="col-6 col-md-2">
                 <label for="size" class="form-label small fw-semibold mb-1">尺寸</label>
-                <select class="form-select form-select-sm" id="size" name="size">
+                <select class="form-select form-select-sm" id="size" name="size" onchange="this.form.submit()">
                     <option value="">不限尺寸</option>
                     <?php foreach ($sizeOptions as $sizeOpt): ?>
                         <option value="<?= htmlspecialchars($sizeOpt) ?>"
@@ -120,7 +120,7 @@ $products = $stmt->fetchAll();
             </div>
             <div class="col-6 col-md-3">
                 <label for="sort" class="form-label small fw-semibold mb-1">排序</label>
-                <select class="form-select form-select-sm" id="sort" name="sort">
+                <select class="form-select form-select-sm" id="sort" name="sort" onchange="this.form.submit()">
                     <option value="newest" <?= $sort === 'newest' ? 'selected' : '' ?>>最新上架</option>
                     <option value="price_asc" <?= $sort === 'price_asc' ? 'selected' : '' ?>>價格：由低到高</option>
                     <option value="price_desc" <?= $sort === 'price_desc' ? 'selected' : '' ?>>價格：由高到低</option>
@@ -153,9 +153,10 @@ $products = $stmt->fetchAll();
                              alt="<?= htmlspecialchars($shoe['name']) ?>">
                     </div>
                     <div class="card-body d-flex flex-column">
-                        <span class="badge bg-light text-secondary border align-self-start mb-2">
+                        <a href="products.php?category=<?= (int)$shoe['category_id'] ?>"
+                           class="badge bg-light text-secondary border text-decoration-none align-self-start mb-2">
                             <?= htmlspecialchars($shoe['category_name']) ?>
-                        </span>
+                        </a>
                         <h2 class="h6 fw-bold mb-1"><?= htmlspecialchars($shoe['name']) ?></h2>
                         <p class="text-muted small mb-2"><?= htmlspecialchars($shoe['brand'] ?? '') ?></p>
                         <p class="fw-bold text-danger mt-auto mb-3">NT$ <?= number_format((int)$shoe['price']) ?></p>
